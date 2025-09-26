@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SMBP 3.4 — Science Sample Test (Practice) · 50 marks · 60 mins</title>
+<style>
+  :root{
+    --bg:#0f172a;          /* slate-900 */
+    --panel:#111827;       /* gray-900 */
+    --muted:#1f2937;       /* gray-800 */
+    --card:#0b1223;        /* custom deep */
+    --ink:#e5e7eb;         /* gray-200 */
+    --accent:#22c55e;      /* green-500 */
+    --accent2:#60a5fa;     /* blue-400 */
+    --warn:#f59e0b;        /* amber-500 */
+    --danger:#ef4444;      /* red-500 */
+  }
+  html,body{height:100%;}
+  body{
+    margin:0; background:linear-gradient(180deg,var(--bg),#0b1022 40%, var(--panel));
+    color:var(--ink); font-family:"Times New Roman","Sarabun","TH Sarabun New",Tahoma,system-ui,serif;
+    -webkit-font-smoothing:antialiased; line-height:1.35;
+  }
+  .container{max-width:1100px; margin:0 auto; padding:20px;}
+  .card{background:radial-gradient(1200px 500px at -10% -10%, #13203f 0px, var(--card) 480px); border:1px solid #1e293b; border-radius:18px; padding:18px 18px 12px 18px; box-shadow:0 12px 28px rgba(0,0,0,.35)}
+  .header{display:grid; grid-template-columns:1fr auto; gap:16px; align-items:center;}
+  .title{font-size:26px; font-weight:700; letter-spacing:.2px;}
+  .sub{opacity:.9; font-size:14px;}
+  .badge{background:rgba(96,165,250,.12); border:1px solid rgba(96,165,250,.5); color:#bfdbfe; padding:6px 10px; border-radius:12px; font-size:13px;}
+  .controls{display:flex; gap:8px; flex-wrap:wrap}
+  button, .btn{cursor:pointer; background:linear-gradient(180deg,#133261,#0a1f3b); border:1px solid #1d4ed8; color:#dbeafe; padding:8px 12px; border-radius:12px; font-weight:600; font-size:14px}
+  button:hover{filter:brightness(1.07)}
+  .btn-alt{background:linear-gradient(180deg,#1a2b1f,#0d1b12); border-color:#16a34a; color:#bbf7d0}
+  .btn-warn{background:linear-gradient(180deg,#4d2a0b,#2a1806); border-color:#f59e0b; color:#fde68a}
+  .btn-danger{background:linear-gradient(180deg,#4a1111,#1c0a0a); border-color:#ef4444; color:#fecaca}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  .section{margin-top:18px}
+  .section h2{font-size:20px; margin:0 0 8px 0}
+  .panel{background:linear-gradient(180deg,#0b1223, #0a1020); border:1px solid #1f2a44; border-radius:14px; padding:14px}
+  .q{padding:12px 12px; border-radius:12px; border:1px dashed #2b395d; margin:10px 0; background:rgba(30,41,59,.2)}
+  .q h4{margin:0 0 8px 0; font-size:16px}
+  .muted{opacity:.85}
+  .pill{display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; border:1px solid #334155; background:#0b1426}
+  .input{background:#0b1223; border:1px solid #334155; color:var(--ink); border-radius:10px; padding:8px 10px; width:100%}
+  .kpi{display:flex; gap:10px; align-items:center}
+  .kpi .val{font-size:22px; font-weight:800}
+  .progress{height:10px; border-radius:8px; background:#0b1426; border:1px solid #1f2a44; overflow:hidden}
+  .progress>span{display:block; height:100%; width:0%; background:linear-gradient(90deg,#16a34a,#22c55e,#86efac)}
+  .hr{height:1px; background:#1f2a44; margin:10px 0}
+  details{border:1px solid #334155; border-radius:12px; background:#0b1120; padding:10px 12px;}
+  details summary{cursor:pointer; font-weight:700}
+  .small{font-size:12px; opacity:.9}
+  .right{float:right}
+  .tag{display:inline-block; margin:2px 2px 0 0; padding:3px 7px; border-radius:9px; background:#14203a; border:1px solid #27406b; font-size:12px}
+  .ok{color:#bbf7d0}
+  .warn{color:#fde68a}
+  .bad{color:#fecaca}
+  .goodbg{background:rgba(34,197,94,.08)}
+  .warnbg{background:rgba(245,158,11,.08)}
+  .badbg{background:rgba(239,68,68,.08)}
+  .flex{display:flex; gap:8px; align-items:center}
+  .center{text-align:center}
+  .footnote{opacity:.8; font-size:12px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <div class="header">
+      <div>
+        <div class="title">SMBP 3.4 — Science Sample Test (Practice) · <span class="pill">50 marks</span></div>
+        <div class="sub">Units: 3 — Materials (Polymers, Ceramics & Composites) | 4 — Chemical Reactions · Duration: <strong>60 minutes</strong> · แบบฝึกหัดตัวอย่าง (อังกฤษ–ไทย)</div>
+      </div>
+      <div class="controls">
+        <span class="badge" id="timer">⏳ 60:00</span>
+        <button id="saveBtn" title="Save to this device (autosave is also on)">💾 Save</button>
+        <button class="btn-alt" id="submitBtn">✅ Submit & Grade</button>
+        <button class="btn-warn" id="showKeyBtn" title="Toggle key (teacher)">🔐 Show/Hide Key</button>
+        <button class="btn" id="exportBtn" title="Export report as .doc">⬇️ Export Report (.doc)</button>
+        <button class="btn-danger" id="resetBtn">♻️ Reset</button>
+      </div>
+    </div>
+    <div class="hr"></div>
+
+    <div class="grid-3">
+      <div class="panel">
+        <div class="kpi"><div>Overall</div><div class="val" id="overallScore">0 / 50</div></div>
+        <div class="progress"><span id="overallBar"></span></div>
+        <div class="small muted">คะแนนรวม</div>
+      </div>
+      <div class="panel">
+        <div class="kpi"><div>Section A</div><div class="val" id="secAScore">0 / 25</div></div>
+        <div class="progress"><span id="secABar"></span></div>
+        <div class="small muted">MCQs · 25 marks</div>
+      </div>
+      <div class="panel">
+        <div class="kpi"><div>Section B</div><div class="val" id="secBScore">0 / 10</div></div>
+        <div class="progress"><span id="secBBar"></span></div>
+        <div class="small muted">Short answers · 10 marks</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:12px">
+      <div class="panel">
+        <div class="kpi"><div>Section C</div><div class="val" id="secCScore">0 / 15</div></div>
+        <div class="progress"><span id="secCBar"></span></div>
+        <div class="small muted">Data/Diagram · 15 marks</div>
+      </div>
+      <div class="panel">
+        <div class="kpi"><div>Unit Focus</div><div class="val" id="unitBreak">U3: 0 · U4: 0</div></div>
+        <div class="small muted">Lesson-wise performance</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Instructions คำชี้แจง</h2>
+      <div class="panel">
+        <ul>
+          <li>Time เวลาสอบ: <strong>60 minutes</strong>. This is a practice paper mirroring the final’s format.</li>
+          <li>Section A: Choose <strong>ONE</strong> option. Section B: 1–2 words or a number. Section C: short factual answers.</li>
+          <li>Auto-save works; click <em>Save</em> to force-save. Submit to see your report, strengths & improvements.</li>
+          <li><em>หมายเหตุ:</em> ข้อสอบตัวอย่างชุดนี้มีรูปแบบเหมือนข้อสอบจริง แต่คำถามและตัวเลขแตกต่างจากข้อสอบจริงทั้งหมด</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ===================== SECTION A ===================== -->
+    <div class="section" id="sectionA">
+      <h2>Section A — MCQs (25 × 1 = 25)</h2>
+      <div class="panel">
+        <div class="muted small">Choose ONE. เลือกคำตอบเพียงข้อเดียว</div>
+        <div id="mcqWrap"></div>
+      </div>
+    </div>
+
+    <!-- ===================== SECTION B ===================== -->
+    <div class="section" id="sectionB">
+      <h2>Section B — One–Two Word Answers (10 × 1 = 10)</h2>
+      <div class="panel" id="shortWrap"></div>
+    </div>
+
+    <!-- ===================== SECTION C ===================== -->
+    <div class="section" id="sectionC">
+      <h2>Section C — Data / Diagram / Short (15 marks)</h2>
+      <div class="panel" id="secCWrap"></div>
+    </div>
+
+    <!-- ===================== REFLECTION ===================== -->
+    <div class="section" id="reflection">
+      <h2>Reflection สะท้อนการเรียนรู้</h2>
+      <div class="panel">
+        <div class="grid-2">
+          <div>
+            <label class="small">Confidence for Unit 3 (Materials) · ความมั่นใจ</label>
+            <input type="range" min="0" max="100" value="50" class="input" id="confU3"/>
+            <div class="small muted" id="confU3Lbl">50%</div>
+          </div>
+          <div>
+            <label class="small">Confidence for Unit 4 (Reactions) · ความมั่นใจ</label>
+            <input type="range" min="0" max="100" value="50" class="input" id="confU4"/>
+            <div class="small muted" id="confU4Lbl">50%</div>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:8px">
+          <div>
+            <label>What I did well (ฉันทำได้ดี)</label>
+            <textarea id="refGood" class="input" rows="3" placeholder="e.g., Balancing equations, identifying composites"></textarea>
+          </div>
+          <div>
+            <label>What to improve (ควรปรับปรุง)</label>
+            <textarea id="refImprove" class="input" rows="3" placeholder="e.g., Stoichiometry steps, energy profiles"></textarea>
+          </div>
+        </div>
+        <div style="margin-top:8px">
+          <label>My next steps (แผนต่อไป)</label>
+          <textarea id="refNext" class="input" rows="3" placeholder="e.g., Practice 10 stoichiometry items, review resin codes"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== REPORT ===================== -->
+    <div class="section" id="report">
+      <h2>Grading Report · รายงานผลการประเมิน</h2>
+      <div class="panel">
+        <div id="reportBody" class="muted">Submit to generate your personalized report here. กด Submit เพื่อดูสรุปผล</div>
+      </div>
+    </div>
+
+    <details class="section">
+      <summary>About this practice paper</summary>
+      <div class="panel">
+        <p class="small">Blueprint mirrors the official final (marks & section types) but the items are new. Section‑wise analytics and lesson‑wise diagnostics help students focus revision time efficiently.</p>
+      </div>
+    </details>
+
+    <div class="footnote">© SMBP · Practice tool for learning. Autosaves locally only.</div>
+  </div>
+</div>
+
+<script>
+/* =============================
+   DATA: QUESTIONS & ANSWER KEY
+   ============================= */
+const MCQ = [
+  {q:"In a composite, the stiff phase that carries most of the load is the…", opts:["Matrix","Reinforcement","Monomer","Alloy"], ans:1, unit:"U3", tag:"composites"},
+  {q:"Which is a natural composite?", opts:["Bone","Glass","Brass","PVC"], ans:0, unit:"U3", tag:"composites"},
+  {q:"Which is a thermoset?", opts:["PP","PET","Bakelite","LDPE"], ans:2, unit:"U3", tag:"polymers"},
+  {q:"Cross-linking in polymers generally increases…", opts:["Density & ability to remelt","Heat resistance & rigidity","Solubility in water","Electrical conductivity"], ans:1, unit:"U3", tag:"polymers"},
+  {q:"Resin identification code ‘5’ refers to…", opts:["PET","HDPE","LDPE","PP"], ans:3, unit:"U3", tag:"recycling"},
+  {q:"Correct pairing for CFRP is…", opts:["Matrix: epoxy; Reinforcement: carbon fiber","Matrix: carbon fiber; Reinforcement: epoxy","Matrix: concrete; Reinforcement: steel","Matrix: lignin; Reinforcement: cellulose"], ans:0, unit:"U3", tag:"composites"},
+  {q:"A typical property of ceramics is…", opts:["High ductility","High hardness & brittleness","Easy to remelt","Good electrical conduction"], ans:1, unit:"U3", tag:"ceramics"},
+  {q:"Which can be remelted and reshaped?", opts:["Epoxy","PMMA (acrylic)","Melamine","Phenolic"], ans:1, unit:"U3", tag:"polymers"},
+  {q:"Which accelerates cement setting?", opts:["Gypsum","Calcium chloride","Quartz","Feldspar"], ans:1, unit:"U3", tag:"ceramics"},
+  {q:"Which is a physical change?", opts:["Iron rusting","Vinegar + baking soda fizzing","Water vapor condensing","Candle burning"], ans:2, unit:"U4", tag:"physchange"},
+  {q:"Correct balanced form of iron(III) oxide formation is…", opts:["2Fe + O₂ → Fe₂O₃","4Fe + 3O₂ → 2Fe₂O₃","Fe + O₂ → FeO","2Fe + 3O₂ → Fe₂O₃"], ans:1, unit:"U4", tag:"balancing"},
+  {q:"The law of conservation of mass implies…", opts:["Mass is created in reactions","Mass of products = mass of reactants (closed system)","Gases don’t follow the law","Only true for solutions"], ans:1, unit:"U4", tag:"mass"},
+  {q:"Which is endothermic?", opts:["Neutralization","Combustion of propane","Dissolving NH₄NO₃ in water (cold pack)","Rusting"], ans:2, unit:"U4", tag:"thermochem"},
+  {q:"Complete combustion of ethanol produces…", opts:["CO + H₂O","CO₂ + H₂O","C + H₂","CO₂ only"], ans:1, unit:"U4", tag:"combustion"},
+  {q:"Incomplete combustion is most likely when…", opts:["Excess oxygen","Limited oxygen supply","Pure CO₂ present","High humidity"], ans:1, unit:"U4", tag:"combustion"},
+  {q:"Galvanization protects iron mainly by…", opts:["Painting","Oil coating","Sacrificial zinc layer","Making it lighter"], ans:2, unit:"U3", tag:"corrosion"},
+  {q:"Acid + metal carbonate releases…", opts:["O₂","H₂","CO₂","Cl₂"], ans:2, unit:"U4", tag:"acidcarbonate"},
+  {q:"Strong acid + strong base to equivalence typically gives pH ≈ …", opts:["3","5","7","10"], ans:2, unit:"U4", tag:"acidbase"},
+  {q:"A solution giving a brick‑red precipitate with Benedict’s reagent is rich in…", opts:["Sucrose","Glucose","Starch","Protein"], ans:1, unit:"U4", tag:"qualtest"},
+  {q:"In an energy profile, the height from reactants to peak represents…", opts:["ΔH","Activation energy","Rate constant","Entropy"], ans:1, unit:"U4", tag:"energyprofile"},
+  {q:"Mix 3.0 g H₂ with 16.0 g O₂. Limiting reactant? (2H₂ + O₂ → 2H₂O)", opts:["H₂","O₂","H₂O","None"], ans:1, unit:"U4", tag:"stoich"},
+  {q:"From Q21, moles of H₂O produced are…", opts:["0.5","1.0","1.5","2.0"], ans:1, unit:"U4", tag:"stoich"},
+  {q:"A ‘squeaky-pop’ test indicates…", opts:["Hydrogen","Oxygen","Carbon dioxide","Ammonia"], ans:0, unit:"U4", tag:"qualtest"},
+  {q:"Balanced photosynthesis (overall) is…", opts:["6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂","CO₂ + H₂O → CH₂O + O₂","6CO₂ + H₂O → C₆H₁₂O₆ + O₂","6CO₂ → glucose"], ans:0, unit:"U4", tag:"photosyn"},
+  {q:"Neutralization reactions are typically…", opts:["Endothermic","Exothermic","Neither","Photochemical only"], ans:1, unit:"U4", tag:"thermochem"}
+];
+
+const SHORT = [
+  {q:"CFRP: reinforcement = ____", answers:["carbon fiber","carbon fibre"], unit:"U3", tag:"composites"},
+  {q:"CFRP: matrix = ____", answers:["epoxy","epoxy resin","resin"], unit:"U3", tag:"composites"},
+  {q:"Resin code ‘5’ = ____", answers:["pp","polypropylene"], unit:"U3", tag:"recycling"},
+  {q:"Law name: total mass constant (closed system) = ____", answers:["law of conservation of mass","conservation of mass","lavoisier's law","mass conservation"], unit:"U4", tag:"mass"},
+  {q:"Marble (CaCO₃) + HNO₃ releases gas = ____", answers:["co2","carbon dioxide"], unit:"U4", tag:"acidcarbonate"},
+  {q:"Anti‑corrosion by zinc coating is called = ____", answers:["galvanization","galvanisation"], unit:"U3", tag:"corrosion"},
+  {q:"Benedict’s test detects a ____ sugar = ____", answers:["reducing"], unit:"U4", tag:"qualtest"},
+  {q:"Sign of ΔH for exothermic reaction = ____ (+/−)", answers:["-","minus","negative","neg"], unit:"U4", tag:"thermochem"},
+  {q:"Main greenhouse gas from complete combustion = ____", answers:["co2","carbon dioxide"], unit:"U4", tag:"combustion"},
+  {q:"Resin code ‘1’ refers to = ____", answers:["pet","polyethylene terephthalate"], unit:"U3", tag:"recycling"}
+];
+
+/* Section C structure & key. Scoring: 15 marks total.
+   C1 (5 items×1), C2 (3×1), C3 (3×1), C4 (2 marks: a=1, b&c together=1), C5 (2 marks: a=1, b&c together=1) */
+const SEC_C = {
+  C1: {
+    stem: "Thermal decomposition of ammonia: 2NH₃(g) → N₂(g) + 3H₂(g)",
+    items: [
+      {label:"a) Law name:", answers:["law of conservation of mass","conservation of mass","mass conservation"], unit:"U4", tag:"mass"},
+      {label:"b) N atoms before:", numeric:2, unit:"U4", tag:"mass"},
+      {label:"c) H atoms before:", numeric:6, unit:"U4", tag:"mass"},
+      {label:"d) H₂ molecules after:", numeric:3, unit:"U4", tag:"mass"},
+      {label:"e) Thermal type (exo/endo):", answers:["endothermic","endo"], unit:"U4", tag:"thermochem"}
+    ]
+  },
+  C2: {
+    stem: "Energy profile: Reactants at 45, Products at 28 (arb. units)",
+    items: [
+      {label:"a) Reaction type:", answers:["exothermic","exo"], unit:"U4", tag:"thermochem"},
+      {label:"b) Sign of ΔH:", answers:["-","minus","negative","neg"], unit:"U4", tag:"thermochem"},
+      {label:"c) Surroundings feel:", answers:["hot","warm"], unit:"U4", tag:"thermochem"}
+    ]
+  },
+  C3: {
+    stem: "Composites table — fill matrix & reinforcement",
+    rows: [
+      {name:"Bone", matrix:["mineral","hydroxyapatite","ha"], reinf:["collagen","collagen fibers","collagen fibres"], unit:"U3", tag:"composites"},
+      {name:"Carbon‑fiber composite", matrix:["epoxy","resin","polymer"], reinf:["carbon fiber","carbon fibre"], unit:"U3", tag:"composites"},
+      {name:"Plywood", matrix:["adhesive","glue","resin","lignin"], reinf:["wood","wood veneers","wood fibers","wood fibres","veneer"], unit:"U3", tag:"composites"}
+    ]
+  },
+  C4: {
+    stem: "Combustion classification",
+    items: [
+      {label:"a) CH₄ + 2O₂ → CO₂ + 2H₂O is ____ combustion.", answers:["complete","complete combustion"], unit:"U4", tag:"combustion"},
+      {label:"b) A smoky yellow flame suggests ____ combustion.", answers:["incomplete","incomplete combustion"], unit:"U4", tag:"combustion"},
+      {label:"c) Main toxic gas from (b) is ____.", answers:["co","carbon monoxide"], unit:"U4", tag:"combustion"}
+    ]
+  },
+  C5: {
+    stem: "Acid rain & carbonates",
+    items: [
+      {label:"a) SO₂ + H₂O → ____ (acid name)", answers:["h2so3","sulfurous acid","sulphurous acid"], unit:"U4", tag:"acidrain"},
+      {label:"b) Acid + carbonate gas = ____", answers:["co2","carbon dioxide"], unit:"U4", tag:"acidcarbonate"},
+      {label:"c) Gas when HCl meets limestone = ____", answers:["co2","carbon dioxide"], unit:"U4", tag:"acidcarbonate"}
+    ]
+  }
+};
+
+/* =============================
+   RENDERING
+   ============================= */
+function el(tag, props={}, children=[]) {
+  const e = document.createElement(tag);
+  Object.entries(props).forEach(([k,v])=>{
+    if(k==="class") e.className=v; else if(k==="html") e.innerHTML=v; else e.setAttribute(k,v);
+  });
+  (Array.isArray(children)?children:[children]).filter(Boolean).forEach(c=>{
+    if(typeof c==="string") e.appendChild(document.createTextNode(c)); else e.appendChild(c);
+  });
+  return e;
+}
+
+function renderMCQs(){
+  const wrap = document.getElementById('mcqWrap');
+  MCQ.forEach((item, idx)=>{
+    const q = el('div',{class:'q', id:`mcq-${idx}`},[
+      el('h4', {html:`${idx+1}) ${item.q} <span class="pill small">${item.unit}</span> <span class="tag small">${item.tag}</span>`}),
+      ...item.opts.map((op,i)=>{
+        const id = `mcq-${idx}-opt-${i}`;
+        return el('label',{class:'flex small'},[
+          el('input',{type:'radio', name:`mcq-${idx}`, id, value:i}),
+          el('span',{html:`&nbsp; ${String.fromCharCode(65+i)}. ${op}`})
+        ]);
+      }),
+      el('div',{class:'small muted hidden', id:`mcq-key-${idx}`},`Key: ${String.fromCharCode(65+item.ans)}`)
+    ]);
+    wrap.appendChild(q);
+  });
+}
+
+function renderShort(){
+  const wrap = document.getElementById('shortWrap');
+  SHORT.forEach((item, idx)=>{
+    const q = el('div',{class:'q'},[
+      el('h4',{html:`B${idx+1}) ${item.q} <span class="pill small">${item.unit}</span> <span class="tag small">${item.tag}</span>`}),
+      el('input',{class:'input', id:`short-${idx}`, placeholder:'Type 1–2 words / number'})
+    ]);
+    wrap.appendChild(q);
+  });
+}
+
+function renderSecC(){
+  const wrap = document.getElementById('secCWrap');
+
+  // C1
+  const c1 = el('div',{class:'q'});
+  c1.appendChild(el('h4',{html:`C1) ${SEC_C.C1.stem} <span class="pill small">U4</span> <span class="tag small">mass/thermochem</span>`}));
+  SEC_C.C1.items.forEach((it,i)=>{
+    const row=el('div',{class:'grid-2'},[
+      el('label',{html:it.label}),
+      el('input',{class:'input', id:`C1-${i}`, placeholder:'Answer'})
+    ]);
+    c1.appendChild(row);
+  });
+  wrap.appendChild(c1);
+
+  // C2
+  const c2 = el('div',{class:'q'});
+  c2.appendChild(el('h4',{html:`C2) ${SEC_C.C2.stem} <span class="pill small">U4</span> <span class="tag small">thermochem</span>`}));
+  SEC_C.C2.items.forEach((it,i)=>{
+    const row=el('div',{class:'grid-2'},[
+      el('label',{html:it.label}),
+      el('input',{class:'input', id:`C2-${i}`, placeholder:'Answer'})
+    ]);
+    c2.appendChild(row);
+  });
+  wrap.appendChild(c2);
+
+  // C3 table
+  const c3=el('div',{class:'q'});
+  c3.appendChild(el('h4',{html:`C3) ${SEC_C.C3.stem} <span class="pill small">U3</span> <span class="tag small">composites</span>`}));
+  const table=el('div',{});
+  SEC_C.C3.rows.forEach((r,i)=>{
+    const row=el('div',{class:'grid-3'},[
+      el('div',{html:`<strong>${r.name}</strong>`}),
+      el('input',{class:'input', id:`C3-${i}-m`, placeholder:'Matrix'}),
+      el('input',{class:'input', id:`C3-${i}-r`, placeholder:'Reinforcement'})
+    ]);
+    table.appendChild(row);
+  });
+  c3.appendChild(table); wrap.appendChild(c3);
+
+  // C4
+  const c4 = el('div',{class:'q'});
+  c4.appendChild(el('h4',{html:`C4) ${SEC_C.C4.stem} <span class="pill small">U4</span> <span class="tag small">combustion</span>`}));
+  SEC_C.C4.items.forEach((it,i)=>{
+    const row=el('div',{class:'grid-2'},[
+      el('label',{html:it.label}),
+      el('input',{class:'input', id:`C4-${i}`, placeholder:'Answer'})
+    ]);
+    c4.appendChild(row);
+  });
+  wrap.appendChild(c4);
+
+  // C5
+  const c5 = el('div',{class:'q'});
+  c5.appendChild(el('h4',{html:`C5) ${SEC_C.C5.stem} <span class="pill small">U4</span> <span class="tag small">acid rain / carbonate</span>`}));
+  SEC_C.C5.items.forEach((it,i)=>{
+    const row=el('div',{class:'grid-2'},[
+      el('label',{html:it.label}),
+      el('input',{class:'input', id:`C5-${i}`, placeholder:'Answer'})
+    ]);
+    c5.appendChild(row);
+  });
+  wrap.appendChild(c5);
+}
+
+renderMCQs();
+renderShort();
+renderSecC();
+
+/* =============================
+   AUTOSAVE / RESTORE
+   ============================= */
+const LS_KEY = 'smbp34_sampletest_v1';
+function saveState(){
+  const state = {mcq:[], short:[], C:{}, ref:{}, t:Date.now()};
+  MCQ.forEach((_,i)=>{
+    const sel = document.querySelector(`input[name=mcq-${i}]:checked`);
+    state.mcq.push(sel? Number(sel.value): null);
+  });
+  SHORT.forEach((_,i)=> state.short.push((document.getElementById(`short-${i}`).value||"").trim()));
+  ['C1','C2'].forEach(cid=>{
+    state.C[cid]=[];
+    const len = SEC_C[cid].items.length;
+    for(let i=0;i<len;i++) state.C[cid].push((document.getElementById(`${cid}-${i}`).value||"").trim());
+  });
+  state.C['C3']=[];
+  SEC_C.C3.rows.forEach((_,i)=>{
+    state.C.C3.push({m:(document.getElementById(`C3-${i}-m`).value||"").trim(), r:(document.getElementById(`C3-${i}-r`).value||"").trim()});
+  });
+  ['C4','C5'].forEach(cid=>{
+    state.C[cid]=[];
+    const len=SEC_C[cid].items.length;
+    for(let i=0;i<len;i++) state.C[cid].push((document.getElementById(`${cid}-${i}`).value||"").trim());
+  });
+  state.ref={
+    u3: Number(document.getElementById('confU3').value),
+    u4: Number(document.getElementById('confU4').value),
+    good: (document.getElementById('refGood').value||"").trim(),
+    improve: (document.getElementById('refImprove').value||"").trim(),
+    next: (document.getElementById('refNext').value||"").trim(),
+  };
+  localStorage.setItem(LS_KEY, JSON.stringify(state));
+}
+function restoreState(){
+  const raw = localStorage.getItem(LS_KEY); if(!raw) return;
+  try{
+    const s = JSON.parse(raw);
+    (s.mcq||[]).forEach((v,i)=>{ if(v!=null){ const id=`mcq-${i}-opt-${v}`; const el=document.getElementById(id); if(el) el.checked=true; }});
+    (s.short||[]).forEach((v,i)=>{ const el=document.getElementById(`short-${i}`); if(el) el.value=v; });
+    if(s.C){
+      ['C1','C2'].forEach(cid=>{ (s.C[cid]||[]).forEach((v,i)=>{ const el=document.getElementById(`${cid}-${i}`); if(el) el.value=v; }); });
+      (s.C.C3||[]).forEach((row,i)=>{ const em=document.getElementById(`C3-${i}-m`); const er=document.getElementById(`C3-${i}-r`); if(em) em.value=row.m||""; if(er) er.value=row.r||""; });
+      ['C4','C5'].forEach(cid=>{ (s.C[cid]||[]).forEach((v,i)=>{ const el=document.getElementById(`${cid}-${i}`); if(el) el.value=v; }); });
+    }
+    if(s.ref){
+      const u3=document.getElementById('confU3'); const u4=document.getElementById('confU4');
+      if(u3) u3.value=s.ref.u3||50; if(u4) u4.value=s.ref.u4||50;
+      document.getElementById('confU3Lbl').textContent=(u3.value+"%");
+      document.getElementById('confU4Lbl').textContent=(u4.value+"%");
+      document.getElementById('refGood').value=s.ref.good||"";
+      document.getElementById('refImprove').value=s.ref.improve||"";
+      document.getElementById('refNext').value=s.ref.next||"";
+    }
+  }catch(e){console.warn('Restore failed', e)}
+}
+restoreState();
+
+['confU3','confU4','refGood','refImprove','refNext'].forEach(id=>{
+  const el=document.getElementById(id); if(!el) return; el.addEventListener('input', saveState);
+});
+
+/* =============================
+   TIMER (60:00)
+   ============================= */
+let remaining = 60*60; // seconds
+const timerEl = document.getElementById('timer');
+let tick = setInterval(()=>{
+  remaining--; if(remaining<0){clearInterval(tick); autoSubmit(); return;}
+  const m = Math.floor(remaining/60).toString().padStart(2,'0');
+  const s = (remaining%60).toString().padStart(2,'0');
+  timerEl.textContent = `⏳ ${m}:${s}`;
+}, 1000);
+
+function autoSubmit(){
+  document.getElementById('submitBtn').disabled=true;
+  gradeAll(true);
+  alert('Time up! Auto-submitted.');
+}
+
+/* =============================
+   GRADING & ANALYTICS
+   ============================= */
+function normalize(txt){ return (txt||"").toString().trim().toLowerCase().replace(/\s+/g,' ').replace(/[^a-z0-9+\.\- ]/g,''); }
+
+function gradeAll(auto=false){
+  saveState();
+  // MCQ
+  let aScore=0; const aDetail=[]; let u3=0,u4=0, u3max=0,u4max=0;
+  MCQ.forEach((it,i)=>{
+    const sel = document.querySelector(`input[name=mcq-${i}]:checked`);
+    const ok = sel && Number(sel.value)===it.ans; aScore += ok?1:0;
+    const unit = it.unit; if(unit==='U3'){u3max++; if(ok) u3++;} else {u4max++; if(ok) u4++;}
+    aDetail.push({id:i+1,ok,tag:it.tag,unit});
+  });
+
+  // SHORT
+  let bScore=0; const bDetail=[];
+  SHORT.forEach((it,i)=>{
+    const val = normalize(document.getElementById(`short-${i}`).value);
+    const ok = it.answers.map(normalize).includes(val);
+    bScore += ok?1:0;
+    if(it.unit==='U3'){u3max++; if(ok) u3++;} else {u4max++; if(ok) u4++;}
+    bDetail.push({id:i+1,ok,tag:it.tag,unit:it.unit});
+  });
+
+  // SECTION C
+  let cScore=0; const cDetail=[];
+  // C1: 5 marks
+  SEC_C.C1.items.forEach((it,i)=>{
+    const val = normalize(document.getElementById(`C1-${i}`).value);
+    let ok=false;
+    if('numeric' in it){ ok = Number(val)===Number(it.numeric); }
+    else { ok = it.answers.map(normalize).includes(val); }
+    cScore += ok?1:0;
+    if(it.unit==='U3'){u3max++; if(ok) u3++;} else {u4max++; if(ok) u4++;}
+    cDetail.push({id:`C1-${i}`, ok, tag:it.tag, unit:it.unit});
+  });
+  // C2: 3 marks
+  SEC_C.C2.items.forEach((it,i)=>{
+    const val = normalize(document.getElementById(`C2-${i}`).value);
+    const ok = it.answers.map(normalize).includes(val);
+    cScore += ok?1:0; if(it.unit==='U3'){u3max++; if(ok) u3++;} else {u4max++; if(ok) u4++;}
+    cDetail.push({id:`C2-${i}`, ok, tag:it.tag, unit:it.unit});
+  });
+  // C3: 3 marks (3 rows × (matrix + reinforcement)/2) → 3 items → 3 marks
+  SEC_C.C3.rows.forEach((r,i)=>{
+    const vm = normalize(document.getElementById(`C3-${i}-m`).value);
+    const vr = normalize(document.getElementById(`C3-${i}-r`).value);
+    const okm = r.matrix.map(normalize).includes(vm);
+    const okr = r.reinf.map(normalize).includes(vr);
+    const ok = (okm && okr); // full credit per row
+    cScore += ok?1:0; // 1 per correct row
+    u3max++; if(ok) u3++;
+    cDetail.push({id:`C3-${i}`, ok, tag:r.tag, unit:r.unit});
+  });
+  // C4: 2 marks (a=1, (b&c) together =1)
+  const c4a = normalize(document.getElementById('C4-0').value);
+  const c4b = normalize(document.getElementById('C4-1').value);
+  const c4c = normalize(document.getElementById('C4-2').value);
+  const c4aok = SEC_C.C4.items[0].answers.map(normalize).includes(c4a);
+  const c4bok = SEC_C.C4.items[1].answers.map(normalize).includes(c4b);
+  const c4cok = SEC_C.C4.items[2].answers.map(normalize).includes(c4c);
+  cScore += c4aok?1:0; if(c4aok){u4++;} u4max++;
+  const bcOk = (c4bok && c4cok); cScore += bcOk?1:0; if(bcOk){u4++;} u4max++;
+  cDetail.push({id:'C4-a', ok:c4aok, tag:'combustion', unit:'U4'});
+  cDetail.push({id:'C4-bc', ok:bcOk, tag:'combustion', unit:'U4'});
+
+  // C5: 2 marks (a=1, (b&c) together =1)
+  const c5a = normalize(document.getElementById('C5-0').value);
+  const c5b = normalize(document.getElementById('C5-1').value);
+  const c5c = normalize(document.getElementById('C5-2').value);
+  const c5aok = SEC_C.C5.items[0].answers.map(normalize).includes(c5a);
+  const c5bok = SEC_C.C5.items[1].answers.map(normalize).includes(c5b);
+  const c5cok = SEC_C.C5.items[2].answers.map(normalize).includes(c5c);
+  cScore += c5aok?1:0; if(c5aok){u4++;} u4max++;
+  const bc2Ok = (c5bok && c5cok); cScore += bc2Ok?1:0; if(bc2Ok){u4++;} u4max++;
+  cDetail.push({id:'C5-a', ok:c5aok, tag:'acidrain', unit:'U4'});
+  cDetail.push({id:'C5-bc', ok:bc2Ok, tag:'acidcarbonate', unit:'U4'});
+
+  const total = aScore + bScore + cScore; // /50
+
+  // Update UI
+  document.getElementById('secAScore').textContent=`${aScore} / 25`;
+  document.getElementById('secBScore').textContent=`${bScore} / 10`;
+  document.getElementById('secCScore').textContent=`${cScore} / 15`;
+  document.getElementById('overallScore').textContent=`${total} / 50`;
+  setBar('secABar', aScore/25*100);
+  setBar('secBBar', bScore/10*100);
+  setBar('secCBar', cScore/15*100);
+  setBar('overallBar', total/50*100);
+  document.getElementById('unitBreak').textContent=`U3: ${u3} / ${u3max} · U4: ${u4} / ${u4max}`;
+
+  // Strengths & weaknesses by tags
+  const tagAgg = {};
+  function addTag(tag, ok){ if(!tagAgg[tag]) tagAgg[tag]={hit:0,total:0}; tagAgg[tag].total++; if(ok) tagAgg[tag].hit++; }
+  aDetail.forEach(d=>addTag(d.tag,d.ok)); bDetail.forEach(d=>addTag(d.tag,d.ok)); cDetail.forEach(d=>addTag(d.tag,d.ok));
+  const tagList = Object.entries(tagAgg).map(([k,v])=>({tag:k, pct: v.total? Math.round(100*v.hit/v.total):0, total:v.total, hit:v.hit})).sort((x,y)=>y.pct-x.pct);
+
+  function bucket(arr, cond){return arr.filter(cond).map(x=>`<span class="tag">${x.tag} ${x.pct}%</span>`).join(' ')}
+  const strengths = bucket(tagList, x=>x.pct>=80);
+  const okZone   = bucket(tagList, x=>x.pct>=50 && x.pct<80);
+  const weak     = bucket(tagList, x=>x.pct<50);
+
+  const advice = {
+    composites:"Review matrix vs reinforcement; sketch 3 real-world examples.",
+    polymers:"Thermoplastic vs thermoset; memorize resin codes 1–7.",
+    ceramics:"Link microstructure to brittleness; uses in electronics.",
+    corrosion:"Understand sacrificial protection (Zn) vs barrier coatings.",
+    recycling:"Decode 1=PET, 2=HDPE, 4=LDPE, 5=PP; typical uses.",
+    physchange:"Differentiate physical vs chemical evidence.",
+    balancing:"Practice smallest whole-number coefficients.",
+    mass:"Closed systems: mass in = mass out.",
+    thermochem:"Signs of ΔH, energy profiles, cold/hot packs.",
+    combustion:"Complete vs incomplete, products CO₂ vs CO/soot.",
+    stoich:"Limiting reagent steps: m→n→ratio→n→m.",
+    qualtest:"Benedict’s, limewater, pop test—what each detects.",
+    energyprofile:"Activation energy vs ΔH; diagram reading.",
+    acidcarbonate:"Gas and observable evidence (bubbles).",
+    acidbase:"Neutralization curve & pH at equivalence.",
+    photosyn:"Know the fully balanced overall equation.",
+    acidrain:"SO₂/NOₓ to acids; environmental effects."
+  };
+
+  // Build report
+  const rep=[
+    `<div class='grid-3'>
+      <div class='panel goodbg'><strong>Total</strong><br>${total}/50</div>
+      <div class='panel ${aScore/25>=0.6?'goodbg':(aScore/25>=0.4?'warnbg':'badbg')}'><strong>Section A</strong><br>${aScore}/25</div>
+      <div class='panel ${bScore/10>=0.6?'goodbg':(bScore/10>=0.4?'warnbg':'badbg')}'><strong>Section B</strong><br>${bScore}/10</div>
+    </div>`,
+    `<div class='grid-2' style='margin-top:8px'>
+      <div class='panel ${cScore/15>=0.6?'goodbg':(cScore/15>=0.4?'warnbg':'badbg')}'><strong>Section C</strong><br>${cScore}/15</div>
+      <div class='panel'><strong>Units</strong><br>U3: ${u3}/${u3max} · U4: ${u4}/${u4max}</div>
+    </div>`,
+    `<div class='panel'><strong>Strengths (≥80%)</strong><br>${strengths||'<span class="small muted">—</span>'}</div>`,
+    `<div class='panel'><strong>Okay (50–79%)</strong><br>${okZone||'<span class="small muted">—</span>'}</div>`,
+    `<div class='panel'><strong>Weak areas (<50%)</strong><br>${weak||'<span class="small muted">—</span>'}</div>`
+  ];
+
+  // Action plan per weakest three tags
+  const weakest3 = tagList.filter(x=>x.pct<50).slice(-3).concat(tagList.filter(x=>x.pct<50).slice(0,3)).slice(0,3); // pick 3
+  const plan = weakest3.map(x=>`<li><strong>${x.tag}</strong>: ${advice[x.tag]||'Targeted practice'}</li>`).join('');
+
+  rep.push(`<div class='panel'><strong>Action Plan (แผนปรับปรุง)</strong><ul>${plan || '<li>Great job—keep consolidating strengths!</li>'}</ul></div>`);
+
+  // Reflection echo
+  const s = JSON.parse(localStorage.getItem(LS_KEY)||'{}');
+  const ref = s.ref || {}; 
+  rep.push(`<div class='panel'><strong>Reflection Snapshot</strong>
+    <div>Confidence U3: ${ref.u3??'-'}% · U4: ${ref.u4??'-'}%</div>
+    <div class='hr'></div>
+    <div><em>Did well:</em> ${(ref.good||'').replace(/</g,'&lt;')}</div>
+    <div><em>Improve:</em> ${(ref.improve||'').replace(/</g,'&lt;')}</div>
+    <div><em>Next steps:</em> ${(ref.next||'').replace(/</g,'&lt;')}</div>
+  </div>`);
+
+  document.getElementById('reportBody').innerHTML = rep.join('');
+  saveState();
+}
+
+function setBar(id, pct){ document.getElementById(id).style.width = Math.max(0, Math.min(100, pct)) + '%'; }
+
+/* =============================
+   UI EVENTS
+   ============================= */
+// Show/Hide key (teacher)
+let keyShown=false; document.getElementById('showKeyBtn').addEventListener('click',()=>{
+  if(!keyShown){
+    if(!confirm('Show the answer key beside items?')) return;
+    MCQ.forEach((_,i)=> document.getElementById(`mcq-key-${i}`).classList.remove('hidden'));
+    keyShown=true;
+  }else{
+    MCQ.forEach((_,i)=> document.getElementById(`mcq-key-${i}`).classList.add('hidden'));
+    keyShown=false;
+  }
+});
+
+// Save
+['saveBtn'].forEach(id=> document.getElementById(id).addEventListener('click', saveState));
+
+// Submit & Grade
+ document.getElementById('submitBtn').addEventListener('click',()=> gradeAll(false));
+
+// Reset
+ document.getElementById('resetBtn').addEventListener('click',()=>{
+   if(!confirm('Clear all answers and report?')) return;
+   localStorage.removeItem(LS_KEY); location.reload();
+ });
+
+// Change listeners for autosave
+MCQ.forEach((_,i)=>{
+  document.querySelectorAll(`input[name=mcq-${i}]`).forEach(inp=> inp.addEventListener('change', saveState));
+});
+SHORT.forEach((_,i)=> document.getElementById(`short-${i}`).addEventListener('input', saveState));
+['C1','C2'].forEach(cid=>{
+  const len=SEC_C[cid].items.length; for(let i=0;i<len;i++) document.getElementById(`${cid}-${i}`).addEventListener('input', saveState);
+});
+SEC_C.C3.rows.forEach((_,i)=>{
+  document.getElementById(`C3-${i}-m`).addEventListener('input', saveState);
+  document.getElementById(`C3-${i}-r`).addEventListener('input', saveState);
+});
+['C4','C5'].forEach(cid=>{
+  const len=SEC_C[cid].items.length; for(let i=0;i<len;i++) document.getElementById(`${cid}-${i}`).addEventListener('input', saveState);
+});
+
+// Confidence labels
+['confU3','confU4'].forEach(id=>{
+  const el=document.getElementById(id); const lbl=document.getElementById(id+'Lbl');
+  el.addEventListener('input', ()=>{ lbl.textContent = el.value+'%'; saveState(); });
+});
+
+/* =============================
+   EXPORT REPORT (.doc)
+   ============================= */
+function exportDoc(){
+  const node = document.getElementById('reportBody');
+  if(!node || !node.innerText.trim()) { alert('Please Submit to generate the report first.'); return; }
+  const title = 'SMBP_3.4_SampleTest_Report';
+  const html = `<!DOCTYPE html><html><head><meta charset='utf-8'><title>${title}</title></head><body>${node.innerHTML}</body></html>`;
+  const blob = new Blob([html], {type:'application/msword'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = title + '.doc'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+}
+ document.getElementById('exportBtn').addEventListener('click', exportDoc);
+
+</script>
+</body>
+</html>
